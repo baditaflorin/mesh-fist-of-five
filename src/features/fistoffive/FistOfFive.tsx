@@ -119,7 +119,7 @@ export function FistOfFive({ roomId, showAsFaces }: Props) {
         </span>
         {presentCount <= 1 && (
           <span className="fistoffive-hud-hint">
-            · open this link on another device in room <code>{roomId}</code> to sync
+            · tap Invite to bring others into room <code>{roomId}</code>
           </span>
         )}
       </div>
