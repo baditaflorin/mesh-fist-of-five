@@ -9,7 +9,7 @@
 
 **Live:** https://baditaflorin.github.io/mesh-fist-of-five/
 
-Open the link on every phone in the room. Tap **Connect**. Now there are five huge cells across the bottom of the screen. Pick one. Change your mind any time. Above the cells, a live bar chart shows how many phones are on each number — but never **who**.
+Open the link on every phone in the room. Tap **Connect**. Now there are five huge cells across the bottom of the screen. Pick one. Change your mind any time. The page shows only how many phones have voted. When all of them have, or when somebody taps **Show**, a bar chart appears: how many phones are on each number — but never **who**.
 
 When you want a fresh question, anyone taps **Reset round**.
 
@@ -18,6 +18,7 @@ When you want a fresh question, anyone taps **Reset round**.
 - Each phone joins a shared **Yjs** room over **y-webrtc** (self-hosted signaling + TURN).
 - Votes live in `Y.Map<peerId, { value: 1..5, ts }>` named `"votes"` — one entry per peer, last-write-wins per peer.
 - The bar chart is computed locally by reducing the map values; no leader, no server, no smoothing.
+- A vote travels to the other phones at once; it is the page that keeps it hidden. **Show** sets a shared flag, **Reset round** takes it away.
 - **Reset round** is `map.clear()` inside a `transact`. Anyone in the room can press it. ([ADR 0003](docs/adr/0003-reset-is-permissive.md))
 - The `peerId` is the Yjs awareness `clientID`, regenerated on every page load — no stable identity is stored anywhere.
 
