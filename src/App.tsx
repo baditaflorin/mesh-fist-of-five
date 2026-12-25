@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { FistOfFive } from "./features/fistoffive/FistOfFive";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -9,16 +9,13 @@ const STORAGE = {
   faces: `${appConfig.storagePrefix}:faces`,
 };
 
-function readString(key: string, fallback: string): string {
-  return localStorage.getItem(key) ?? fallback;
-}
 function readBool(key: string, fallback: boolean): boolean {
   const raw = localStorage.getItem(key);
   return raw === null ? fallback : raw === "1";
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [showAsFaces, setShowAsFaces] = useState(() => readBool(STORAGE.faces, false));
 
   useEffect(() => {
